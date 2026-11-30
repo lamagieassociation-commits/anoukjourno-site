@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  MODÈLE DE PAGE INTÉRIEURE — Anouk Journo
+  Pour créer une nouvelle page (ex. « Traductions ») :
+    1. copier ce dossier « modele » et le renommer (ex. « traductions ») ;
+    2. changer le <title>, la description et le texte entre les repères ▼ ▲ ;
+    3. retirer la ligne « noindex » (elle cache le modèle aux moteurs de recherche) ;
+    4. ajouter la page au MENU, en haut de assets/js/site.js.
+  L'en-tête, le menu, le pied de page, la langue et les réglages
+  s'ajoutent tout seuls : il n'y a rien d'autre à copier.
+  Chaque texte français peut recevoir sa traduction dans data-en="…".
+  ================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèle de page — Anouk Journo</title>
+<meta name="description" content="Description de la page en une ou deux phrases, pour les moteurs de recherche.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body data-decor="lumineuse" data-reflet="verre" data-mouvement="actif">
+<script>try{var r=JSON.parse(localStorage.getItem('reglages-site')||'{}');for(var k in r)document.body.dataset[k]=r[k]}catch(e){}</script>
+<div class="toile" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+<header class="verre" id="entete"></header>
+
+<main class="page">
+<!-- ▼ CONTENU DE LA PAGE ▼ -->
+
+  <section class="page-tete verre">
+    <p class="fil"><a href="../" data-en="Home">Accueil</a> · <span data-en="Page title">Titre de la page</span></p>
+    <h1 data-en="Page title">Titre de la page</h1>
+    <p class="chapo" data-en="A short introduction of two or three lines, which says what the visitor will find here.">Un court chapeau de deux ou trois lignes, qui dit au visiteur ce qu’il va trouver ici.</p>
+  </section>
+
+  <div class="plaques">
+    <article class="texte verre">
+      <h2 data-en="First section">Première partie</h2>
+      <p data-en="Body text sits on a glass plate. Each paragraph is a simple p tag.">Le texte courant se pose sur une plaque de verre. Chaque paragraphe est une simple balise p.</p>
+      <p data-en="A second paragraph, to show the rhythm of the reading.">Un deuxième paragraphe, pour montrer le rythme de la lecture.</p>
+    </article>
+    <article class="texte verre">
+      <h2 data-en="Second section">Deuxième partie</h2>
+      <p data-en="Buttons keep their glass medallion: choose its image with data-s (livres, poesie, traduire, ateliers, rencontres, journalisme, mediation, ensemble, amagie).">Les boutons gardent leur médaillon de verre : son image se choisit avec data-s (livres, poesie, traduire, ateliers, rencontres, journalisme, mediation, ensemble, amagie).</p>
+      <a class="btn verre" href="../#contact" data-s="ensemble" style="--t:var(--rose)"><span class="lbl" data-en="Write to Anouk">Écrire à Anouk</span></a>
+    </article>
+  </div>
+
+<!-- ▲ FIN DU CONTENU ▲ -->
+</main>
+
+<footer id="pied"></footer>
+</body>
+</html>

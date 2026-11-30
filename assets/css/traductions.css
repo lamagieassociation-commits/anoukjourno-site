@@ -1,0 +1,51 @@
+/* =====================================================================
+   Anouk Journo — page « Traductions »
+   Signature : le pont EN → FR, un fil de lumière d'une langue à l'autre.
+   ===================================================================== */
+.tr-tete{position:relative;overflow:hidden}
+.pont{display:flex;align-items:center;gap:14px;margin:4px 0 14px;font:600 12px/1 system-ui,sans-serif;letter-spacing:.24em;color:var(--doux)}
+.pont i{position:relative;flex:0 1 220px;height:1px;background:linear-gradient(90deg,var(--turq2),var(--rose) 55%,var(--ambre));opacity:.9}
+.pont i::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.9),0 0 18px 6px rgba(201,138,152,.45);animation:pont 5.5s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes pont{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+.tr-reperes{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px;margin:22px 0 28px}
+.tr-reperes .carte h2{margin:0 0 6px;font:italic 500 25px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.tr-date{margin:0 0 8px!important;font:600 11px/1 system-ui,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--champ)!important}
+.tr-series{columns:2 440px;column-gap:20px}
+.tr-serie{break-inside:avoid;display:block;margin:0 0 20px;border-radius:26px;padding:22px clamp(16px,2.2vw,26px) 16px;position:relative}
+.tr-serie::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;border-radius:3px;background:linear-gradient(var(--t),transparent);opacity:.75}
+.tr-serie-tete h2{margin:2px 0 4px;font:italic 500 clamp(26px,2.6vw,32px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.tr-periode{margin:0;font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--doux)}
+.tr-meta{margin:0 0 6px;font:14px/1.4 system-ui,sans-serif;color:var(--doux)}
+.tr-texte{margin:6px 0 4px;font-size:15.5px;color:var(--doux)}
+.tr-titres{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.45)}
+.tr-titres li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.32)}
+.tr-an{font:600 12.5px/1 system-ui,sans-serif;letter-spacing:.04em;color:var(--champ)}
+.tr-t{font-size:16.5px;line-height:1.35;color:var(--txt)}
+.tr-t small{display:block;font:12.5px/1.35 system-ui,sans-serif;color:var(--pale)}
+.tr-isbn{font:11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;color:var(--pale)}
+.tr-fin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:12px 0 0;border-radius:26px;padding:20px 24px}
+.tr-fin p{margin:0;max-width:44em;color:var(--doux);font-size:15.5px}
+@media(max-width:560px){.tr-titres li{grid-template-columns:40px minmax(0,1fr)}.tr-isbn{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.pont i::after{animation:none;left:50%}}
+.tr-chiffre{margin:0 0 8px!important;font:italic 500 21px/1.15 "Cormorant Garamond",Georgia,serif!important;color:var(--champ)!important}
+.tr-ouvrage{margin:12px 0 0!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.45);font-size:15px!important}
+.tr-ouvrage cite{font:italic 500 19px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.tr-ouvrage small{display:block;margin-top:3px;font:12.5px/1.4 system-ui,sans-serif;color:var(--pale)}
+.tr-livre{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.45)}
+.tr-livre img{flex:none;width:64px!important;height:auto!important;border-radius:2px 4px 4px 2px;box-shadow:0 10px 16px -8px rgba(10,50,60,.5),0 1px 2px rgba(10,50,60,.2)}
+.tr-livre cite{display:block;font:italic 500 18px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.tr-livre small{display:block;margin-top:3px;font:12px/1.4 system-ui,sans-serif;color:var(--pale)}
+.tr-reperes>.carte{flex:0 1 calc((100% - 48px)/4);min-width:240px;box-sizing:border-box}
+@media(max-width:1100px){.tr-reperes>.carte{flex-basis:calc((100% - 32px)/3)}}
+@media(max-width:820px){.tr-reperes>.carte{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:560px){.tr-reperes>.carte{flex-basis:100%}}
+.tr-peter p{margin:0 0 6px!important}
+.tr-airs{margin:4px 0 0;padding:0 0 0 16px;font:13px/1.5 system-ui,sans-serif;color:var(--doux)}
+.tr-airs i{font-family:Georgia,serif;font-size:14px;color:var(--txt)}
+.tr-reperes>.tr-lexico{flex-basis:calc((100% - 48px)/2 + 16px);display:grid;grid-template-columns:1fr 1fr;column-gap:24px;grid-template-rows:auto auto auto 1fr;align-content:start}
+.tr-lexico>.tr-date,.tr-lexico>h2,.tr-lexico>p:not(.tr-ouvrage){grid-column:1}
+.tr-lexico>.tr-lexico-g{grid-column:1;align-self:start}
+.tr-lexico>.tr-peter{grid-column:2;grid-row:1 / span 4;margin-top:0!important;padding-top:0;border-top:0;border-left:1px solid rgba(255,255,255,.45);padding-left:22px}
+@media(max-width:1100px){.tr-reperes>.tr-lexico{flex-basis:100%}}
+@media(max-width:700px){.tr-reperes>.tr-lexico{display:block}.tr-lexico>.tr-peter{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.45);padding-top:10px;margin-top:12px!important}}
+.tr-origine{margin-top:10px!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.45)}

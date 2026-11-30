@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anouk Journo — autrice, traductrice, formatrice</title>
+<meta name="description" content="Anouk Journo, autrice jeunesse et adulte, poétesse, traductrice de l'anglais, formatrice et médiatrice animale. Ses livres, ateliers, rencontres et l'espace pros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/accueil.css">
+<script src="assets/js/site.js" defer></script>
+<script src="donnees/livres.js" defer></script>
+<script src="assets/js/accueil.js" defer></script>
+</head>
+<body data-decor="lumineuse" data-reflet="verre" data-mouvement="actif">
+<script>/* réglages mémorisés appliqués avant l'affichage, sans clignotement */try{var r=JSON.parse(localStorage.getItem('reglages-site')||'{}');for(var k in r)document.body.dataset[k]=r[k]}catch(e){}</script>
+<div class="toile" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+
+
+<header class="verre" id="entete"></header>
+
+<main id="haut">
+  <section class="ouverture">
+    <div class="carte-titre verre">
+      <p class="metiers" data-en="Author · translator · trainer · animal-assisted intervention facilitator">Autrice · traductrice · formatrice · médiatrice animale</p>
+      <h1>Anouk Journo</h1>
+      <p class="accroche" data-en="I write, I translate, I teach, I accompany…">J'écris, je traduis, je transmets, j'accompagne…</p>
+      <p class="sr" data-en="Words to explore the living world, awaken the imagination and weave connections.">Des mots pour explorer le vivant, éveiller l’imaginaire et tisser des liens.</p>
+      <div class="actions">
+        <a class="btn verre premier" href="livres/" data-s="livres"><span class="lbl" data-en="Discover my books">Découvrir mes livres</span></a>
+        <a class="btn verre" href="#chemins" data-s="ensemble" style="--t:var(--rose)"><span class="lbl" data-en="Let’s work together">Travaillons ensemble</span></a>
+      </div>
+    </div>
+    <div class="loupe-zone">
+      <span class="anneau-lumiere" aria-hidden="true"></span>
+      <a class="loupe" href="#livres" id="lentille" aria-label="Entrer dans la bibliothèque"><video class="loupe-video" id="loupeVideo" muted loop playsinline autoplay preload="metadata" poster="fond/livre-oiseaux-poster.webp" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="fond/livre-oiseaux.mp4" type="video/mp4"></video><span class="vitre-loupe" aria-hidden="true"></span><span class="reflet-loupe" aria-hidden="true"></span><span class="eclat-loupe" aria-hidden="true"></span></a>
+      <svg class="titre-anneau" viewBox="-70 -70 140 140" aria-hidden="true"><defs><path id="arcBas" d="M-56.29 -32.5A65 65 0 1 0 56.29 -32.5"/></defs><text><textPath href="#arcBas" startOffset="50%" text-anchor="middle" data-en="Words to explore the living world, awaken the imagination and weave connections">Des mots pour explorer le vivant, éveiller l’imaginaire et tisser des liens</textPath></text></svg>
+    </div>
+  </section>
+
+  <section class="references" aria-label="Éditeurs et repères">
+    <p class="ref-titre" data-en="Published by">Publiée chez</p>
+    <ul class="editeurs">
+      <li>Bayard</li><li>Fleurus</li><li>Gallimard Jeunesse</li><li>Albin Michel</li><li>Rustica</li><li>Auzou</li><li>Talents Hauts</li><li>HarperCollins</li><li>L’AMagie</li>
+    </ul>
+  </section>
+
+  <section class="biblio" id="livres" aria-labelledby="titreLivres">
+    <div class="entete">
+      <h2 id="titreLivres" data-en="All my books">Tous mes livres</h2>
+      <div class="onglets verre" role="group" aria-label="Filtrer par univers">
+        <button class="onglet" data-u="tous" aria-pressed="true" data-en="All">Tous</button>
+        <button class="onglet" data-u="j" style="--t:var(--turq2)" aria-pressed="false"><i></i><span data-en="Young readers">Jeunesse</span></button>
+        <button class="onglet" data-u="a" style="--t:var(--rose)" aria-pressed="false"><i></i><span data-en="Adult">Adultes</span></button>
+        <button class="onglet" data-u="p" style="--t:var(--ambre)" aria-pressed="false"><i></i><span data-en="Poetry">Poésie</span></button>
+      </div>
+    </div>
+    <div class="scene verre" id="scene">
+      <div class="lueur" id="lueur" aria-hidden="true"></div>
+      <div class="cf" id="cf" tabindex="0" role="region" aria-roledescription="tourniquet" aria-label="Livres d'Anouk Journo. Flèches gauche et droite pour parcourir, Entrée pour ouvrir la fiche.">
+        <div class="dalle" aria-hidden="true"></div>
+      </div>
+      <div class="legende" id="legende" aria-live="polite"></div>
+      <div class="pied">
+        <span id="compteur"></span>
+        <div class="fleches">
+          <button class="rond" id="prec" aria-label="Livre précédent">‹</button>
+          <button class="rond" id="suiv" aria-label="Livre suivant">›</button>
+        </div>
+        <a href="livres/" data-en="See the full catalogue">Voir le catalogue complet</a>
+      </div>
+    </div>
+      </section>
+
+  <section class="chemins" id="chemins" aria-labelledby="titreChemins">
+    <figure class="citation"><blockquote><h2 id="titreChemins" data-en="“With everyone’s words, one must write like no one else.”">«&nbsp;Il faut avec les mots de tout le monde, écrire comme personne.&nbsp;»</h2></blockquote><figcaption>Colette</figcaption></figure>
+    <div class="grille">
+      <article class="carte verre">
+        <h3 data-en="Write">Écrire</h3>
+        <p data-en="For adults and young readers: non-fiction, fiction, poetry.">Pour les adultes et pour la jeunesse&nbsp;: documentaires, fiction, poésie.</p>
+        <a class="btn verre" href="livres/" data-s="livres" style="--t:var(--turq2)"><span class="lbl" data-en="Books">Les livres</span></a>
+        <a class="btn verre" href="livres/?univers=p" data-s="poesie" style="--t:var(--ambre)"><span class="lbl" data-en="Poetry">Poésie</span></a>
+        <a class="btn verre" href="angelique-jenet/" data-s="genet" style="--t:var(--rose)">Angélique Jenet</a>
+      </article>
+      <article class="carte verre">
+        <h3 data-en="Translate">Traduire</h3>
+        <p data-en="From English into French since 1990, about 200 books; lexicography.">De l'anglais au français depuis 1990, environ 200 livres&nbsp;; lexicographie.</p>
+        <a class="btn verre" href="traductions/" data-s="traduire" style="--t:#8FC3D0"><span class="lbl" data-en="Translation">Traduction</span></a>
+      </article>
+      <article class="carte verre">
+        <h3 data-en="Teach">Transmettre</h3>
+        <p data-en="Writing workshops since 2002, adult training, school visits and book fairs, press articles and feature writing.">Ateliers d'écriture depuis 2002, formations pour adultes, rencontres scolaires et salons, articles de presse et articles documentaires.</p>
+        <a class="btn verre" href="ateliers/" data-s="ateliers" style="--t:var(--champ)"><span class="lbl" data-en="Workshops &amp; training">Ateliers &amp; formations</span></a>
+        <a class="btn verre" href="rencontres/" data-s="rencontres" style="--t:var(--champ)"><span class="lbl" data-en="Author visits">Rencontres</span></a>
+        <a class="btn verre" href="journalisme/" data-s="journalisme" style="--t:#8FA9C0"><span class="lbl" data-en="Journalism">Journalisme</span></a>
+      </article>
+      <article class="carte verre">
+        <h3 data-en="Accompany">Accompagner</h3>
+        <p data-en="Animal-assisted intervention, certified in 2025: our bond with the living world as a source of support.">Médiation animale, certifiée en 2025 : le lien au vivant comme appui.</p>
+        <a class="btn verre" href="mediation-animale/" data-s="mediation" style="--t:#A9C7A4"><span class="lbl" data-en="Animal-assisted intervention">Médiation animale</span></a>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="pros" id="pros" aria-labelledby="titrePros">
+    <div class="pros-tete">
+      <figure class="portrait verre"><img src="photos/anouk-journo.webp" alt="Portrait d’Anouk Journo" width="360" height="360" loading="lazy" decoding="async"></figure>
+      <div>
+        <h2 id="titrePros" data-en="For professionals">Espace pros</h2>
+        <p class="pros-intro" data-en="Teachers, librarians, festival organizers, publishers: everything you need to prepare a visit, a workshop or a collaboration.">Enseignants, bibliothécaires, organisateurs de salons, éditeurs : tout ce qu’il faut pour préparer une rencontre, un atelier ou une collaboration.</p>
+      </div>
+    </div>
+    <div class="pros-grille">
+      <article class="carte verre">
+        <h3 data-en="School and library visits">Interventions</h3>
+        <ul class="liste">
+          <li data-en="Classes from kindergarten to high school">Classes, de la maternelle au lycée</li>
+          <li data-en="Libraries, book fairs and festivals">Médiathèques, salons et festivals</li>
+          <li data-en="Adult training and writing workshops">Formations d’adultes, ateliers d’écriture</li>
+          <li data-en="Animal-assisted intervention sessions">Séances de médiation animale</li>
+        </ul>
+        <p data-en="Length, age groups and themes tailored to each project.">Durée, niveaux et thèmes adaptés à chaque projet.</p>
+        <a class="btn verre" href="rencontres/" data-s="rencontres" style="--t:var(--champ)"><span class="lbl" data-en="See the formats">Voir les formats</span></a>
+      </article>
+      <article class="carte verre">
+        <h3 data-en="Press kit">Dossier de presse</h3>
+        <p data-en="Biography, high-resolution photo, full bibliography and press coverage, in a single PDF.">Biographie, photo haute définition, bibliographie complète et revue de presse, en un seul PDF.</p>
+        <a class="btn verre" href="dossier/anouk-journo-dossier-presse.pdf" download data-s="traduire" style="--t:#8FC3D0"><span class="lbl" data-en="Download (PDF)">Télécharger (PDF)</span></a>
+      </article>
+      <article class="carte verre">
+        <h3 data-en="Terms and booking">Conditions et réservation</h3>
+        <p data-en="Fees follow the recommendations of the Charte des auteurs et des illustrateurs jeunesse. Quotes on request.">Rémunération selon les recommandations de la Charte des auteurs et des illustrateurs jeunesse. Devis sur demande.</p>
+        <a class="btn verre" href="#contact" data-s="ensemble" style="--t:var(--rose)"><span class="lbl" data-en="Book a visit">Réserver une rencontre</span></a>
+      </article>
+    </div>
+    <form class="formulaire verre" id="contact" action="https://formspree.io/f/myewqdye" method="post" novalidate aria-labelledby="titreContact">
+      <h3 id="titreContact" data-en="Contact Anouk">Écrire à Anouk</h3>
+      <p class="aide"><span data-en="Visit, workshop, translation, publishing project: tell me about it.">Rencontre, atelier, traduction, projet éditorial : parlez-moi de votre projet.</span> <a href="mailto:anoukjourno.pro@gmail.com">anoukjourno.pro@gmail.com</a></p>
+      <div class="champs">
+        <label><span data-en="Name">Nom</span> <input name="nom" autocomplete="name" required></label>
+        <label><span data-en="Email">E-mail</span> <input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-en="Organization (school, library, publisher…)">Structure (école, médiathèque, maison d’édition…)</span> <input name="structure" autocomplete="organization"></label>
+        <label><span data-en="Your request">Votre demande</span>
+          <select name="objet">
+            <option data-en="School or library visit">Rencontre scolaire ou en médiathèque</option>
+            <option data-en="Writing workshop or training">Atelier d’écriture ou formation</option>
+            <option data-en="Animal-assisted intervention">Médiation animale</option>
+            <option data-en="Translation">Traduction</option>
+            <option data-en="Press or feature article">Article de presse ou documentaire</option>
+            <option data-en="Publishing project">Projet éditorial</option>
+            <option data-en="Other">Autre</option>
+          </select></label>
+        <label class="large"><span data-en="Message">Message</span> <textarea name="message" rows="5" required></textarea></label>
+        <label class="piege" aria-hidden="true">Site web <input name="site" tabindex="-1" autocomplete="off"></label>
+        <label class="accord large"><input type="checkbox" name="accord" required> <span data-en="I agree that my details are used only to reply to this message.">J’accepte que mes coordonnées servent uniquement à répondre à ce message.</span></label>
+      </div>
+      <div class="envoi"><button class="btn verre" type="submit" data-s="ensemble" style="--t:var(--or)"><span class="lbl" data-en="Send">Envoyer</span></button><p class="etat" role="status" aria-live="polite"></p></div>
+    </form>
+
+  </section>
+
+  <p class="poeme verre"><span lang="fr">Ployer, ne pas rompre…<br>Tel est le secret du roseau<br>Plier sans se briser<br>Laisser filer le vent<br>Onduler sans perdre trace<br>revivre face aux éléments…</span><small data-en="ANOUK JOURNO · ROSEAUX, POETRY, L’AMAGIE, NOVEMBER 2026">ANOUK JOURNO · ROSEAUX, RECUEIL DE POÉSIE, L’AMAGIE, NOVEMBRE 2026</small></p>
+
+  <aside class="amagie verre">
+    <p><strong>Éditions L'AMagie</strong><span data-en="Anouk Journo co-founded Éditions L’AMagie.">Anouk Journo a cofondé les Éditions L’AMagie.</span></p>
+    <a class="btn verre" href="https://www.l-amagie.art" data-s="amagie" style="--t:var(--or)"><span class="lbl" data-en="Discover L'AMagie">Découvrir L'AMagie</span></a>
+  </aside>
+</main>
+
+<footer id="pied"></footer>
+
+<dialog id="fiche" aria-labelledby="ficheTitre"><div class="fiche verre" id="ficheCorps"></div></dialog>
+
+
+</body>
+</html>

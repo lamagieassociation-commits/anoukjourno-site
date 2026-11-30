@@ -1,0 +1,60 @@
+SITE D'ANOUK JOURNO — NOTICE DU WEBMASTER
+==========================================
+
+Organisation des dossiers
+-------------------------
+index.html            la page d'accueil
+modele/index.html     le modèle à copier pour créer une nouvelle page
+assets/css/site.css   l'apparence commune à toutes les pages (verre, couleurs, boutons…)
+assets/css/accueil.css   ce qui n'existe que sur l'accueil (loupe, tourniquet)
+assets/js/site.js     en-tête, menu, pied de page, langue FR/EN, réglages du site
+assets/js/accueil.js  le tourniquet de l'accueil
+assets/css/livres.css, assets/js/livres.js   le catalogue et les fiches livres
+donnees/livres.js     LA LISTE DES LIVRES : la seule chose à modifier pour le catalogue
+livres/index.html     la page « Les livres »
+livres/fiche/         la page unique qui affiche chaque fiche (adresse /livres/nom-du-livre/)
+_redirects            réglage Cloudflare qui fait marcher ces adresses de fiches
+couvertures/          les couvertures (format .webp, 400 px de large)
+boutons/              les images des médaillons de boutons
+fond/                 les fonds de page et la vidéo de la loupe
+photos/               les photos (portrait d'Anouk…)
+
+Les modifications les plus courantes
+------------------------------------
+• Changer le menu ou le bas de page : en haut de assets/js/site.js (listes MENU et PIED).
+  Toutes les pages sont modifiées d'un coup.
+• Ajouter ou corriger un livre : une ligne dans donnees/livres.js (le mode d'emploi est
+  en tête du fichier), plus sa couverture dans couvertures/ sous le nom indiqué dans « id ».
+  Le livre apparaît alors partout : tourniquet, catalogue et sa propre fiche.
+  Un champ laissé vide (ISBN, résumé…) n'apparaît simplement pas.
+• Créer une page : copier le dossier modele/, le renommer (ex. traductions/),
+  suivre les indications en tête du fichier, puis l'ajouter au MENU.
+• Traduire un texte : ajouter data-en="texte anglais" sur la balise française.
+
+Réglages du site
+----------------
+Le panneau en bas à droite (⚙) permet aux visiteurs de choisir la toile
+(Lumineuse ou Rose), le reflet des couvertures et de réduire les animations.
+Leurs choix et leur langue sont mémorisés d'une page et d'une visite à l'autre.
+
+Mise en ligne
+-------------
+Glisser l'ensemble des dossiers et fichiers dans le dépôt GitHub, en gardant
+exactement la même organisation. Cloudflare Pages publie automatiquement.
+
+TRADUCTIONS (page traductions/)
+- Les titres traduits sont dans donnees/traductions.js : un bloc par série, une ligne par titre { titre, annee, isbn }.
+- Pour ajouter un titre, copier une ligne dans la bonne série. Aucune couverture n'est nécessaire pour cette page.
+
+PAPILLON « ACCUEIL »
+- Le petit papillon de cristal en haut de chaque page ramène à l'accueil. Il est créé par assets/js/site.js : rien à ajouter dans les pages.
+
+PAGES DE CONTENU (ajoutées le 30/11/2026)
+- ateliers/, rencontres/, mediation-animale/, journalisme/, angelique-jenet/, a-propos/
+- Chaque page est un fichier index.html autonome : le texte se modifie directement dedans
+  (le texte français est entre les balises, la version anglaise dans l'attribut data-en="...").
+- Styles communs : assets/css/pages.css. La page Angélique Jenet s'affiche toujours en ambiance « Rose ».
+- Dossier de presse : dossier/anouk-journo-dossier-presse.pdf (5 pages).
+- Formulaire de contact : branché sur Formspree (compte L'AMagie, formulaire « Contact — Anouk Journo »,
+  adresse https://formspree.io/f/myewqdye). Les messages arrivent sur anoukjourno.pro@gmail.com.
+  Une fois le site en ligne : dans Formspree > Settings, limiter les envois au domaine anoukjourno.fr.

@@ -1,0 +1,7 @@
+# L'adresse provisoire de Cloudflare (….pages.dev) ne doit pas être indexée par Google :
+# seul anoukjourno.fr doit apparaître dans les résultats de recherche.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

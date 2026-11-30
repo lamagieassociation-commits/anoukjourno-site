@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les livres — Anouk Journo</title>
+<meta name="description" content="Tous les livres d'Anouk Journo, année par année : documentaires et romans jeunesse, poésie, romances. Avec la fiche de chaque livre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/livres.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../donnees/livres.js" defer></script>
+<script src="../assets/js/livres.js" defer></script>
+</head>
+<body data-decor="lumineuse" data-reflet="verre" data-mouvement="actif">
+<script>try{var r=JSON.parse(localStorage.getItem('reglages-site')||'{}');for(var k in r)document.body.dataset[k]=r[k]}catch(e){}</script>
+<div class="toile" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+<header class="verre" id="entete"></header>
+
+<main class="page">
+  <section class="page-tete verre">
+    <p class="fil"><a href="../" data-en="Home">Accueil</a> · <span data-en="Books">Les livres</span></p>
+    <h1 data-en="Books">Les livres</h1>
+    <p class="chapo" data-en="Non-fiction and novels for young readers, poetry, romance: about fifty books with traditional publishers, and the collections of Éditions L’AMagie. Choose a shelf, or a title.">Documentaires et romans pour la jeunesse, poésie, romance : une cinquantaine de livres publiés à compte d’éditeur, et les collections des Éditions L’AMagie. Choisissez une étagère, ou un titre.</p>
+  </section>
+
+  <div class="outils verre" role="search">
+    <div class="onglets" role="group" aria-label="Univers">
+      <button class="onglet" data-u="tous" aria-pressed="true" data-en="All">Tous</button>
+      <button class="onglet" data-u="j" style="--t:var(--turq2)" aria-pressed="false"><i></i><span data-en="Young readers">Jeunesse</span></button>
+      <button class="onglet" data-u="a" style="--t:var(--rose)" aria-pressed="false"><i></i><span data-en="Adult">Adultes</span></button>
+      <button class="onglet" data-u="p" style="--t:var(--ambre)" aria-pressed="false"><i></i><span data-en="Poetry">Poésie</span></button>
+    </div>
+    <div class="tri" role="group" aria-label="Ordre">
+      <button type="button" data-tri="recent" aria-pressed="true" data-en="Newest">Récents</button>
+      <button type="button" data-tri="ancien" aria-pressed="false" data-en="Oldest">Anciens</button>
+      <button type="button" data-tri="az" aria-pressed="false">A–Z</button>
+    </div>
+    <label class="recherche"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5" stroke-linecap="round"/></svg><span class="sr" data-en="Search">Rechercher</span><input type="search" id="recherche" placeholder="Rechercher un titre, un éditeur…" autocomplete="off"></label>
+  </div>
+  <p class="resultat" id="resultat" aria-live="polite"></p>
+  <div id="etageres"></div>
+</main>
+
+<footer id="pied"></footer>
+</body>
+</html>

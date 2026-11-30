@@ -1,0 +1,57 @@
+/* =====================================================================
+   Anouk Journo — pages de contenu (Ateliers, Rencontres, Médiation, Journalisme, À propos, Angélique Jenet)
+   Un même gabarit : un chapeau de verre, des plaques de verre, un bandeau d'appel.
+   ===================================================================== */
+.pg-tete .chapo{max-width:46em}
+.pg-tete .pg-citation{margin:16px 0 0;padding:12px 0 0 18px;border-left:2px solid var(--rose);font:italic 400 clamp(21px,2vw,26px)/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ivoire);max-width:34em}
+.pg-tete .pg-citation small{display:block;margin-top:4px;font:500 11px/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--doux);font-style:normal}
+.pg-section{margin:34px 0 0}
+.pg-section>h2{margin:0 0 14px 6px;font:italic 400 clamp(30px,3.2vw,42px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.pg-section>.pg-intro{margin:-4px 6px 16px;max-width:46em;color:var(--doux);font-size:16.5px}
+.pg-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pg-grille .carte h3{font-size:clamp(24px,2.2vw,28px);line-height:1.1}
+.pg-grille .carte p,.pg-grille .carte li{font-size:15.5px}
+.pg-sur{margin:0!important;font:600 11px/1.3 system-ui,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--champ)!important}
+.pg-liste{margin:0;padding:0 0 0 18px;color:var(--doux);font-size:15.5px;line-height:1.55}
+.pg-liste li{margin:0 0 4px}
+.pg-liens{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:8px}
+.pg-liens a,.pg-lien{font:14px/1.4 system-ui,sans-serif;color:var(--champ);text-decoration:none;border-bottom:1px solid transparent;align-self:flex-start;transition:border-color .25s}
+.pg-liens a:hover,.pg-lien:hover{border-bottom-color:currentColor}
+.pg-liens a[target]::after,.pg-lien.ext::after{content:" ↗";font-size:.9em;opacity:.7}
+.pg-appel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin:34px 0 0;border-radius:28px;padding:22px 24px}
+.pg-appel p{margin:0;max-width:40em;color:var(--doux);font-size:16px}
+.pg-appel strong{display:block;font:italic 500 26px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ivoire);margin-bottom:2px}
+.pg-appel .pg-boutons{display:flex;flex-wrap:wrap;gap:12px}
+.pg-admin{margin:12px 6px 0;font:12.5px/1.5 system-ui,sans-serif;color:var(--pale)}
+.pg-presse{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pg-presse li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6)}
+.pg-presse time{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;color:var(--champ)}
+.pg-presse a{color:var(--txt);text-decoration:none;font-size:16.5px;line-height:1.35}
+.pg-presse a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pg-presse small{grid-column:2;font:12.5px/1.4 system-ui,sans-serif;color:var(--pale)}
+@media(max-width:560px){.pg-presse li{grid-template-columns:1fr}.pg-presse small{grid-column:1}}
+
+/* ---------- page Angélique Jenet : rose poudré, or et encre ---------- */
+body.romance .pg-tete{background-image:linear-gradient(135deg,rgba(255,226,232,.38),rgba(255,255,255,.08) 55%,rgba(236,206,160,.22))}
+body.romance .pg-tete h1{font-style:italic;letter-spacing:.01em}
+.rm-signature{display:inline-block;margin:6px 0 4px;font:italic 400 clamp(20px,2vw,24px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.rm-livres{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.rm-livre{display:flex;flex-direction:column;gap:12px;border-radius:30px;padding:22px 22px 24px;text-decoration:none;color:inherit}
+.rm-couv{position:relative;align-self:center;width:min(100%,220px);aspect-ratio:400/665;border-radius:3px 7px 7px 3px;overflow:hidden;
+  box-shadow:0 26px 30px -18px rgba(90,30,50,.55),0 2px 5px rgba(60,20,30,.2);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.rm-couv img{width:100%;height:100%;object-fit:cover;display:block}
+.rm-couv::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.45),transparent 35%,transparent 70%,rgba(255,240,220,.18));mix-blend-mode:screen}
+.rm-livre:hover .rm-couv,.rm-livre:focus-visible .rm-couv{transform:translateY(-6px) rotate(-1deg)}
+.rm-livre h3{margin:4px 0 0;font:italic 500 27px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ivoire);text-align:center}
+.rm-meta{margin:0;text-align:center;font:12px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+.rm-livre p.rm-resume{margin:0;font-size:15.5px;color:var(--doux)}
+.rm-texte{columns:2 320px;column-gap:34px;font-size:17px;line-height:1.7;color:var(--txt)}
+.rm-texte p{margin:0 0 14px;break-inside:avoid}
+.rm-texte p:first-child::first-letter{float:left;font:italic 500 64px/.8 "Cormorant Garamond",Georgia,serif;margin:8px 10px 0 0;color:var(--rose)}
+.rm-filet{display:block;width:120px;height:1px;margin:26px auto;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.carte.rm-texte{display:block;padding:30px clamp(22px,3vw,40px)}
+.carte.rm-texte p{font-size:17px;line-height:1.75;color:var(--txt)}
+body.romance .pg-section>h2,body.romance .rm-livre h3{color:#6B2E45}
+body.romance .pg-sur{color:#A0526F!important}
+
+.rm-encours{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:18px 0 0;padding:14px 22px;border-radius:22px;font:italic 400 clamp(19px,1.8vw,22px)/1.35 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}

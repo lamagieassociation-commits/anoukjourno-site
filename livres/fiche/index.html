@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livre — Anouk Journo</title>
+<meta name="description" content="Fiche d'un livre d'Anouk Journo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/livres.css">
+<script src="../../assets/js/site.js" defer></script>
+<script src="../../donnees/livres.js" defer></script>
+<script src="../../assets/js/livres.js" defer></script>
+</head>
+<body data-decor="lumineuse" data-reflet="verre" data-mouvement="actif">
+<script>try{var r=JSON.parse(localStorage.getItem('reglages-site')||'{}');for(var k in r)document.body.dataset[k]=r[k]}catch(e){}</script>
+<div class="toile" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+<header class="verre" id="entete"></header>
+
+<!-- une seule page sert toutes les fiches : en ligne, /livres/id-du-livre/ s'affiche ici (voir le fichier _redirects) -->
+<main class="page" id="fiche-livre"></main>
+
+<footer id="pied"></footer>
+</body>
+</html>

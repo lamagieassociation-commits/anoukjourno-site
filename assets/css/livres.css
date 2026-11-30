@@ -1,0 +1,87 @@
+/* =====================================================================
+   Anouk Journo — catalogue « Les livres » et fiche d'un livre
+   Signature du catalogue : des étagères de verre, une par année.
+   Signature de la fiche : la couverture tenue dans la lumière, qui suit le regard.
+   ===================================================================== */
+
+/* ---------- barre d'outils : univers, tri, recherche ---------- */
+.outils{position:sticky;top:96px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-radius:999px;padding:6px 8px 6px 6px;margin:0 0 10px}
+.outils .onglets{padding:0;gap:4px}
+.tri{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6)}
+.tri button{min-height:34px;padding:6px 12px;border:0;border-radius:999px;background:transparent;font:13px/1 system-ui,sans-serif;letter-spacing:.03em;color:var(--doux);cursor:pointer;transition:background .25s,color .25s}
+.tri button[aria-pressed=true]{background:rgba(255,255,255,.85);color:var(--ivoire);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(12,58,70,.18)}
+.tri button:focus-visible,.recherche input:focus-visible{outline:2px solid var(--ambre);outline-offset:2px}
+.recherche{flex:1 1 200px;display:flex;align-items:center;gap:8px;min-width:180px;padding:0 6px 0 14px;border-radius:999px;background:rgba(255,255,255,.42);box-shadow:inset 0 1px 3px rgba(10,60,70,.14),inset 0 0 0 .5px rgba(255,255,255,.8)}
+.recherche svg{width:16px;height:16px;flex:none;color:var(--doux)}
+.recherche input{flex:1;min-width:0;min-height:38px;border:0;background:transparent;font:15px/1.2 system-ui,sans-serif;color:var(--txt);outline:none}
+.recherche input::placeholder{color:var(--pale)}
+.resultat{margin:6px 6px 20px;font:13px/1.4 system-ui,sans-serif;letter-spacing:.06em;color:var(--doux)}
+@media(max-width:1340px){.outils{top:92px}}
+@media(max-width:760px){.outils{position:static;border-radius:24px;padding:10px}.recherche{flex-basis:100%}}
+
+/* ---------- étagères de verre, une par année ---------- */
+.annee{display:grid;grid-template-columns:clamp(84px,10vw,128px) minmax(0,1fr);gap:8px clamp(14px,2.4vw,30px);align-items:start;margin:0 0 30px}
+.annee-titre{position:sticky;top:170px;margin:6px 0 0;font:italic 400 clamp(38px,4.4vw,60px)/1 "Cormorant Garamond",Georgia,serif;color:var(--ivoire);text-align:right;letter-spacing:-.01em}
+.annee-titre small{display:block;margin-top:6px;font:500 11px/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--doux);font-style:normal}
+.annee.sans-annee .annee-titre{font-size:clamp(22px,2.2vw,30px);line-height:1.1}
+.etagere{border-radius:26px;padding:22px clamp(14px,2vw,24px) 18px}
+.rayon{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(112px,12vw,140px),1fr));gap:22px 18px;position:relative;z-index:1}
+@media(max-width:700px){.annee{grid-template-columns:1fr}.annee-titre{position:static;text-align:left;font-size:40px}.annee-titre small{display:inline;margin-left:10px}}
+
+/* ---------- une couverture sur l'étagère ---------- */
+.carte-livre{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;outline:none;perspective:700px}
+.carte-livre .cl-couv{position:relative;display:block;aspect-ratio:1/1.42;border-radius:3px 6px 6px 3px;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s;
+  box-shadow:0 18px 26px -14px rgba(10,50,60,.55),0 2px 4px rgba(10,50,60,.18)}
+.carte-livre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;background:rgba(255,255,255,.35)}
+/* reflet de verre qui balaie la couverture au survol */
+.carte-livre .cl-couv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.08) 24%,transparent 40%,transparent 70%,rgba(255,255,255,.12) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 1px 0 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.35);
+  background-size:220% 100%;background-position:100% 0;transition:background-position .8s cubic-bezier(.2,.7,.2,1)}
+.carte-livre:hover .cl-couv,.carte-livre:focus-visible .cl-couv{transform:translateY(-8px) rotateX(6deg);box-shadow:0 30px 34px -18px rgba(10,50,60,.6),0 0 0 1px rgba(255,255,255,.7),0 0 28px -8px rgba(110,230,220,.7)}
+.carte-livre:hover .cl-couv::after,.carte-livre:focus-visible .cl-couv::after{background-position:0 0}
+.carte-livre:focus-visible .cl-couv{outline:2px solid var(--ambre);outline-offset:4px}
+.carte-livre .cl-socle{display:block;height:9px;margin:-3px -6px 2px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 0%,rgba(255,255,255,.75),rgba(255,255,255,.12) 60%,transparent 75%);border-top:1px solid rgba(255,255,255,.85);transition:opacity .5s;opacity:.85}
+.carte-livre:hover .cl-socle{opacity:1}
+.cl-titre{font:italic 500 16px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ivoire);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cl-ed{font:12px/1.3 system-ui,sans-serif;letter-spacing:.04em;color:var(--doux);margin-top:-4px}
+.cl-ed i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--t,#2E8A96)}
+/* apparition douce des étagères */
+.apparait{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.apparait.vu{opacity:1;transform:none}
+.vide{border-radius:24px;padding:28px;text-align:center;color:var(--doux)}
+
+/* ---------- fiche d'un livre ---------- */
+.fiche-livre{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+@media(max-width:860px){.fiche-livre{grid-template-columns:1fr}}
+.fl-scene{position:sticky;top:110px;display:grid;justify-items:center;perspective:1100px;padding:10px 0 0}
+@media(max-width:860px){.fl-scene{position:static}}
+.fl-couv{--rx:0deg;--ry:0deg;--gx:30%;--gy:20%;position:relative;width:min(100%,360px);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);border-radius:4px 8px 8px 4px;
+  box-shadow:0 50px 70px -36px rgba(10,50,60,.65),0 14px 24px -14px rgba(10,50,60,.4),0 0 0 1px rgba(255,255,255,.55)}
+.fl-couv.suit{transition:transform .12s linear}
+.fl-couv img{display:block;width:100%;height:auto;border-radius:inherit}
+/* l'éclat de lumière qui glisse sur la couverture selon l'angle */
+.fl-couv .eclat{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(60% 50% at var(--gx) var(--gy),rgba(255,255,255,.75),rgba(255,255,255,.12) 45%,transparent 70%),linear-gradient(115deg,rgba(255,255,255,.35),transparent 35%)}
+.fl-couv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.4)}
+.fl-reflet{width:min(100%,360px);height:90px;margin-top:4px;overflow:hidden;opacity:.22;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%)}
+.fl-reflet img{display:block;width:100%;transform:scaleY(-1);border-radius:4px 8px 8px 4px}
+body[data-reflet=aucun] .fl-reflet{display:none}
+.fl-texte{border-radius:32px;padding:clamp(24px,3.6vw,44px)}
+.fl-texte h1{font-size:clamp(38px,4.6vw,64px);line-height:1.02;margin:10px 0 10px;text-wrap:balance}
+.fl-sig{margin:0 0 18px;font:italic 500 clamp(20px,2vw,25px)/1.3 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
+.fl-resume{margin:0 0 22px;font-size:18px;line-height:1.65;color:var(--txt);max-width:38em}
+.fl-infos{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 22px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7);font:15px/1.4 system-ui,sans-serif}
+.fl-infos dt{color:var(--doux);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+.fl-infos dd{margin:0;color:var(--txt)}
+.fl-note{margin:0 0 22px;font-size:15px;color:var(--doux)}
+.fl-texte .actions{margin-top:4px}
+.fl-voisins{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:34px 0 0}
+.fl-voisins a{display:flex;flex-direction:column;gap:2px;max-width:46%;padding:12px 18px;border-radius:20px;text-decoration:none;color:var(--ivoire)}
+.fl-voisins a.suivant{text-align:right;margin-left:auto}
+.fl-voisins small{font:12px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
+.fl-voisins span{font:italic 500 19px/1.2 "Cormorant Garamond",Georgia,serif}
+.fl-proches{margin-top:44px}
+.fl-proches h2{font-size:clamp(28px,3vw,40px);margin:0 0 16px}
+.lien-fiche{font:600 14px/1.3 system-ui,sans-serif;letter-spacing:.03em}

@@ -1,0 +1,92 @@
+# =====================================================================
+# REDIRECTIONS (Cloudflare Pages)
+# 1) Anciennes adresses du site Webnode -> nouvelles pages (301 = déplacement définitif,
+#    Google transmet le référencement à la nouvelle page).
+# 2) Fiches des livres : /livres/id/ est servie par la page unique livres/fiche/.
+# Les règles sont lues dans l'ordre : ne pas déplacer le bloc 2 au-dessus du bloc 1.
+# =====================================================================
+
+/mes-livres/   /livres/   301
+/mes-livres   /livres/   301
+/documentaires-animaliers/   /livres/   301
+/documentaires-animaliers   /livres/   301
+/fictions-animalieres/   /livres/   301
+/fictions-animalieres   /livres/   301
+/documentaires/   /livres/   301
+/documentaires   /livres/   301
+/fictions/   /livres/   301
+/fictions   /livres/   301
+/litterature-generale-et-documentaires-pour-adultes/   /livres/?univers=a   301
+/litterature-generale-et-documentaires-pour-adultes   /livres/?univers=a   301
+/poesie/   /livres/?univers=p   301
+/poesie   /livres/?univers=p   301
+/je-comprends-mon-chien/   /livres/je-comprends-mon-chien/   301
+/je-comprends-mon-chien   /livres/je-comprends-mon-chien/   301
+/je-comprends-les-emotions-des-animaux/   /livres/je-comprends-les-emotions-des-animaux/   301
+/je-comprends-les-emotions-des-animaux   /livres/je-comprends-les-emotions-des-animaux/   301
+/je-comprends-mon-cheval/   /livres/je-comprends-mon-cheval/   301
+/je-comprends-mon-cheval   /livres/je-comprends-mon-cheval/   301
+/je-comprends-mon-chat/   /livres/je-comprends-mon-chat/   301
+/je-comprends-mon-chat   /livres/je-comprends-mon-chat/   301
+/dictionnaire-du-chat-de-a-a-z/   /livres/dictionnaire-du-chat-de-a-a-z/   301
+/dictionnaire-du-chat-de-a-a-z   /livres/dictionnaire-du-chat-de-a-a-z/   301
+/le-langage-de-nos-animaux/   /livres/le-langage-de-nos-animaux/   301
+/le-langage-de-nos-animaux   /livres/le-langage-de-nos-animaux/   301
+/a-la-decouverte-des-felins/   /livres/a-la-decouverte-des-felins/   301
+/a-la-decouverte-des-felins   /livres/a-la-decouverte-des-felins/   301
+/incroyables-bebes-animaux/   /livres/incroyables-bebes-animaux/   301
+/incroyables-bebes-animaux   /livres/incroyables-bebes-animaux/   301
+/les-techniques-de-defense-des-animaux/   /livres/les-techniques-de-defense-des-animaux/   301
+/les-techniques-de-defense-des-animaux   /livres/les-techniques-de-defense-des-animaux/   301
+/les-chats/   /livres/les-chats/   301
+/les-chats   /livres/les-chats/   301
+/les-chevaux/   /livres/les-chevaux/   301
+/les-chevaux   /livres/les-chevaux/   301
+/livres-detailles/   /livres/des-lions-et-des-hommes-1/   301
+/livres-detailles   /livres/des-lions-et-des-hommes-1/   301
+/a-la-recherche-de-truffe-ou-les-alexandrins-magiques/   /livres/a-la-recherche-de-truffe/   301
+/a-la-recherche-de-truffe-ou-les-alexandrins-magiques   /livres/a-la-recherche-de-truffe/   301
+/moustache-le-roi-des-coussins/   /livres/le-chat-qui-n-avait-pas-de-nom/   301
+/moustache-le-roi-des-coussins   /livres/le-chat-qui-n-avait-pas-de-nom/   301
+/vive-la-nature-guide-a-paraitre/   /livres/vive-la-nature/   301
+/vive-la-nature-guide-a-paraitre   /livres/vive-la-nature/   301
+/guide-du-travail-en-free-lance/   /livres/travailler-en-solo/   301
+/guide-du-travail-en-free-lance   /livres/travailler-en-solo/   301
+/les-grandes-enigmes-de-lhistoire/   /livres/   301
+/les-grandes-enigmes-de-lhistoire   /livres/   301
+/la-serie-filles-de-grand-galop/   /traductions/#filles-de-grand-galop   301
+/la-serie-filles-de-grand-galop   /traductions/#filles-de-grand-galop   301
+/les-albums-samsam/   /livres/   301
+/les-albums-samsam   /livres/   301
+/livres-bilingues-anglais-francais/   /livres/dolphin-island/   301
+/livres-bilingues-anglais-francais   /livres/dolphin-island/   301
+/romance-historique-pour-adultes/   /angelique-jenet/   301
+/romance-historique-pour-adultes   /angelique-jenet/   301
+/articles-piges/   /journalisme/   301
+/articles-piges   /journalisme/   301
+/rencontres-scolaires-et-dedicaces/   /rencontres/   301
+/rencontres-scolaires-et-dedicaces   /rencontres/   301
+/ateliers-et-formations/   /ateliers/   301
+/ateliers-et-formations   /ateliers/   301
+/ateliers-decriture/   /ateliers/   301
+/ateliers-decriture   /ateliers/   301
+/formations-pour-adultes/   /ateliers/   301
+/formations-pour-adultes   /ateliers/   301
+/ateliers-de-mediation-animale/   /mediation-animale/   301
+/ateliers-de-mediation-animale   /mediation-animale/   301
+/biographie/   /a-propos/   301
+/biographie   /a-propos/   301
+/engagement-solidaire/   /a-propos/   301
+/engagement-solidaire   /a-propos/   301
+/projets-en-cours/   /a-propos/   301
+/projets-en-cours   /a-propos/   301
+/associations-professionnelles-dont-je-suis-membre/   /a-propos/   301
+/associations-professionnelles-dont-je-suis-membre   /a-propos/   301
+/photos/   /a-propos/   301
+/photos   /a-propos/   301
+/contact/   /#contact   301
+/contact   /#contact   301
+
+# Fiches des livres
+/livres/:id/     /livres/fiche/   200
+/livres/:id      /livres/fiche/   200

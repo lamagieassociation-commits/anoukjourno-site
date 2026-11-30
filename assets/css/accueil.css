@@ -1,0 +1,96 @@
+/* Anouk Journo — styles propres à la page d'accueil : ouverture, loupe, tourniquet, repères, citation */
+/* ouverture */
+.ouverture{position:relative;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) max(4vw,16px) 24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.carte-titre{border-radius:32px;padding:clamp(28px,4vw,48px)}
+.carte-titre .accroche{margin-bottom:28px}
+/* la loupe : une sphère de cristal où un livre ouvre ses pages, qui deviennent des oiseaux de papier */
+.loupe-zone{--W:clamp(230px,28vw,380px);position:relative;display:grid;justify-items:center;padding-bottom:calc(var(--W)*.12)}
+.loupe{position:relative;display:block;width:var(--W);aspect-ratio:1;border-radius:50%;cursor:pointer;overflow:hidden;isolation:isolate;background:#050b09 url(../../fond/livre-oiseaux-poster.webp) center/cover no-repeat;
+  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 3px rgba(255,255,255,.14),0 0 0 4px rgba(200,232,206,.55),0 0 0 16px rgba(255,255,255,.035),0 0 0 17px rgba(255,255,255,.16),
+    0 60px 90px -34px rgba(0,0,0,.9),0 24px 30px -18px rgba(0,0,0,.6),0 0 110px -14px rgba(110,215,160,.55);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
+.loupe:hover{transform:scale(1.035) translateY(-4px)}
+/* la vidéo du livre : découpée en cercle, cadrage réglable par --vx / --vy */
+.loupe-video{--vx:50%;--vy:50%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--vx) var(--vy);z-index:0;pointer-events:none;
+  border-radius:50%;clip-path:circle(50% at 50% 50%);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0);background:transparent}
+/* profondeur optique : ombre interne, épaisseur du verre au bord */
+.loupe::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -46px 60px -16px rgba(0,18,12,.7),inset 0 34px 44px -26px rgba(255,255,255,.5),inset 0 0 34px rgba(170,235,200,.22);
+  background:radial-gradient(circle at 50% 50%,transparent 60%,rgba(255,255,255,.07) 72%,rgba(255,255,255,.24) 86%,rgba(255,255,255,.5) 95%,rgba(255,255,255,.1) 100%)}
+/* caustique : lumière concentrée sous la lentille */
+.loupe::after{content:"";position:absolute;left:24%;right:24%;bottom:4%;height:16%;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(165,240,200,.55),transparent);mix-blend-mode:screen;filter:blur(5px)}
+/* anneau de verre intérieur */
+.vitre-loupe{position:absolute;inset:5%;border-radius:50%;z-index:2;pointer-events:none;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 0 0 1px rgba(0,0,0,.15)}
+/* reflet spéculaire courbé, en croissant, en haut */
+.reflet-loupe{position:absolute;inset:2%;border-radius:50%;z-index:3;pointer-events:none;
+  background:linear-gradient(178deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.4) 11%,rgba(255,255,255,.1) 24%,transparent 36%);
+  -webkit-mask:radial-gradient(ellipse 50% 47% at 50% 58%,transparent 93%,#000 100%);mask:radial-gradient(ellipse 50% 47% at 50% 58%,transparent 93%,#000 100%)}
+.loupe .vitre-loupe::after{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(ellipse 70% 44% at 46% 6%,rgba(255,255,255,.3),rgba(255,255,255,.08) 55%,transparent 72%)}
+/* éclat net en haut à gauche, comme une fenêtre reflétée */
+.eclat-loupe{position:absolute;left:13%;top:11%;width:30%;height:11%;border-radius:50%;z-index:4;pointer-events:none;transform:rotate(-40deg);
+  background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,255,255,.55) 55%,transparent);filter:blur(.5px);mix-blend-mode:screen}
+.eclat-loupe::after{content:"";position:absolute;left:115%;top:-120%;width:22%;height:60%;border-radius:50%;background:rgba(255,255,255,.8);filter:blur(.8px)}
+.loupe:focus-visible{outline:2px solid var(--ambre);outline-offset:12px}
+.loupe-video.absente{visibility:hidden}
+.anneau-lumiere{position:absolute;top:0;width:var(--W);aspect-ratio:1;border-radius:50%;pointer-events:none;transform:scale(1.13);
+  /* fil de lumière : un trait jaune fin sur tout le tour, avec une comète plus vive qui circule */
+  background:conic-gradient(from 0deg,rgba(214,170,60,.5) 0 48%,rgba(222,180,70,.8) 64%,#E2BC52 80%,#FFF0C2 88.5%,rgba(214,170,60,.5) 89.5% 100%);
+  -webkit-mask:radial-gradient(closest-side,transparent 97.7%,#000 98.1%,#000 99.3%,transparent 99.7%);mask:radial-gradient(closest-side,transparent 97.7%,#000 98.1%,#000 99.3%,transparent 99.7%);
+  filter:drop-shadow(0 0 1px rgba(0,50,50,.4)) drop-shadow(0 0 3px rgba(226,188,82,.8)) saturate(1.5) hue-rotate(0deg);
+  animation:tourne 9s linear infinite}
+.loupe-zone:hover .anneau-lumiere,.loupe-zone:focus-within .anneau-lumiere{animation:tourne 4s linear infinite,irise 5s linear infinite}
+.loupe-zone{animation:flotte 9s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes tourne{to{transform:scale(1.13) rotate(360deg)}}
+/* fil doré au repos ; au survol de la loupe, il parcourt les couleurs de l'arc-en-ciel */
+@keyframes irise{0%{filter:drop-shadow(0 0 1px rgba(0,50,50,.4)) drop-shadow(0 0 3px rgba(226,188,82,.8)) saturate(1.5) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 1px rgba(0,50,50,.4)) drop-shadow(0 0 3px rgba(226,188,82,.8)) saturate(1.5) hue-rotate(360deg)}}
+.titre-anneau{position:absolute;top:calc(var(--W)*-.2);left:50%;width:calc(var(--W)*1.4);height:calc(var(--W)*1.4);transform:translateX(-50%);overflow:visible;pointer-events:none}
+.titre-anneau text{fill:var(--ivoire);font:italic 500 5px "Cormorant Garamond",Georgia,serif;letter-spacing:.05em;opacity:.85}
+.legende-loupe{margin:0;padding:8px 16px;border-radius:999px;font:12px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--champ)}
+@media(max-width:820px){.ouverture{grid-template-columns:1fr}.loupe-zone{order:-1}}
+/* tourniquet */
+.biblio{max-width:1260px;margin:0 auto;padding:clamp(36px,5vw,64px) max(3vw,10px) 20px}
+.entete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;padding:0 max(1vw,6px) 18px}
+.scene{border-radius:32px;padding:26px 0 18px;overflow:hidden}
+.lueur{position:absolute;left:50%;top:42%;width:calc(var(--cw)*3);height:calc(var(--cw)*2.1);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--l,#2E8A96),transparent);opacity:.55;filter:blur(24px);transition:background .8s;pointer-events:none;z-index:0}
+.cf{position:relative;z-index:1;height:calc(var(--cw)*1.42 + 80px);perspective:1100px;perspective-origin:50% 38%;outline:none;touch-action:pan-y;cursor:grab;user-select:none;border-radius:24px}
+.cf.tire{cursor:grabbing}
+.dalle{position:absolute;left:3%;right:3%;top:calc(var(--cw)*1.42 + 4px);height:70px;pointer-events:none;border-radius:50%/40%;background:radial-gradient(60% 100% at 50% 0%,rgba(218,244,226,.22),transparent 70%);border-top:1px solid rgba(218,244,226,.35);box-shadow:0 -1px 30px rgba(100,196,150,.25)}
+.livre{position:absolute;left:50%;top:0;width:var(--cw);height:calc(var(--cw)*1.42);margin-left:calc(var(--cw)/-2);transform-style:preserve-3d;will-change:transform;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.livre img{display:block}
+.livre img,.livre .faux{max-width:100%;max-height:100%;border-radius:3px 6px 6px 3px;box-shadow:0 26px 40px -16px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+.reflet{position:absolute;top:100%;left:0;right:0;height:62%;display:flex;justify-content:center;align-items:flex-start;transform:scaleY(-1);transform-origin:top;opacity:.22;-webkit-mask-image:linear-gradient(to top,#000,transparent 60%);mask-image:linear-gradient(to top,#000,transparent 60%);pointer-events:none}
+.reflet img,.reflet .faux{box-shadow:none}
+body[data-reflet=aucun] .reflet,body[data-reflet=aucun] .vitrage{display:none}
+.couv{position:relative;display:inline-block;line-height:0;max-width:100%}
+.couv img{max-height:calc(var(--cw)*1.42);max-width:100%}
+.couv .faux{width:var(--cw);max-height:none}
+.ombre-couv{position:absolute;inset:0;background:#06282a;opacity:0;border-radius:3px 6px 6px 3px;pointer-events:none}
+.couv img{height:auto}
+.vitrage{position:absolute;inset:0;border-radius:3px 6px 6px 3px;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 22%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 72%,rgba(255,255,255,.14) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -12px 20px -14px rgba(145,228,182,.4)}
+.faux{width:100%;aspect-ratio:1/1.42;padding:14% 11%;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#F7F0E6;border:1px solid rgba(200,232,206,.35)}
+.faux b{font:italic 500 calc(var(--cw)*.11)/1.08 "Cormorant Garamond",serif}
+.faux i{font:calc(var(--cw)*.048)/1.3 system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.faux em{font:calc(var(--cw)*.048)/1.3 system-ui,sans-serif;font-style:normal;opacity:.7;border-top:1px solid rgba(200,232,206,.5);padding-top:6px}
+.legende{position:relative;z-index:1;text-align:center;padding:2px 16px 0;min-height:124px}
+.legende h3{font:italic 500 clamp(26px,2.8vw,36px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;text-wrap:balance;color:var(--ivoire)}
+.legende p{margin:0;color:var(--doux);font-size:15px}
+.pied{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;padding:12px max(2.5vw,10px) 0;font:13.5px/1.4 system-ui,sans-serif;color:var(--pale)}
+
+/* repères : éditeurs et chiffres */
+.references{max-width:1200px;margin:0 auto;padding:6px max(4vw,16px) 8px;text-align:center}
+.ref-titre{font:500 12px/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--doux);margin:0 0 14px}
+.editeurs{list-style:none;margin:0 auto 26px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;max-width:1000px}
+.editeurs li{font:500 clamp(17px,1.6vw,21px)/1.2 "Cormorant Garamond",Georgia,serif;font-variant:small-caps;letter-spacing:.06em;color:var(--ivoire);padding:0 18px;position:relative}
+.chiffres{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:900px}
+.chiffres li{border-radius:20px;padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+.chiffres b small{font-size:.5em;letter-spacing:.02em;margin-right:.1em}
+.chiffres b{font:italic 500 clamp(30px,3vw,40px)/1 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.chiffres span{font:13.5px/1.35 system-ui,sans-serif;color:var(--doux)}
+@media(max-width:600px){.chiffres{grid-template-columns:1fr}}
+.citation{margin:0 0 4px}.citation blockquote{margin:0}
+.citation h2{font-size:clamp(30px,3.4vw,46px);line-height:1.12;max-width:22em}
+.citation figcaption{margin-top:10px;font:500 12.5px/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--doux)}
+.citation figcaption::before{content:"— "}

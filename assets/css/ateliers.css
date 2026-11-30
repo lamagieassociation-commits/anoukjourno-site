@@ -1,0 +1,92 @@
+/* =========================================================
+   Page Ateliers & formations
+   - stylo-plume animé (SVG en ligne, fond transparent) dans le bandeau
+   - repères chiffrés, publics, cartes numérotées, partenaires
+   ========================================================= */
+
+/* ---------- bandeau ---------- */
+.at-tete{position:relative;overflow:hidden;padding-right:clamp(26px,4vw,46px)}
+.at-tete>:not(.plume-anim){position:relative;z-index:1}
+.at-tete h1,.at-tete .fil,.at-tete .chapo{padding-right:clamp(90px,14vw,210px)}
+
+/* le stylo : SVG transparent, posé sur le verre du bandeau, à droite */
+.plume-anim{position:absolute;z-index:0;margin:0;top:clamp(20px,3.6vw,52px);right:clamp(12px,4vw,64px);
+  height:clamp(120px,14vw,200px);aspect-ratio:160/230;pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(6,40,44,.22))}
+.plume-anim svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* oiseaux : envol en boucle 3,8 s, battement d'ailes, apparition et disparition en fondu */
+.pa-vol{animation:pa-vol1 3.8s cubic-bezier(.45,.05,.4,1) infinite}
+.pa-v2{animation-name:pa-vol2;animation-delay:-1.9s}
+.pa-bat{animation:pa-bat .42s ease-in-out infinite}
+.pa-b2{animation-duration:.36s;animation-delay:-.15s}
+@keyframes pa-vol1{
+  0%{transform:translate(114px,104px) scale(.8);opacity:0}
+  12%{opacity:1}
+  55%{transform:translate(128px,72px) scale(1.55);opacity:1}
+  85%{opacity:1}
+  100%{transform:translate(154px,26px) scale(1.9);opacity:0}}
+@keyframes pa-vol2{
+  0%{transform:translate(126px,100px) scale(.7);opacity:0}
+  14%{opacity:1}
+  60%{transform:translate(142px,64px) scale(1.3);opacity:1}
+  88%{opacity:1}
+  100%{transform:translate(158px,14px) scale(1.55);opacity:0}}
+@keyframes pa-bat{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.35)}}
+
+/* étincelles dorées qui montent */
+.pa-etin{transform-box:fill-box;transform-origin:center;animation:pa-etin 3.8s ease-out infinite;opacity:0}
+.pa-e2{animation-delay:-.95s}.pa-e3{animation-delay:-1.9s}.pa-e4{animation-delay:-2.85s}
+@keyframes pa-etin{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(5px,-16px) scale(1.3);opacity:0}}
+
+/* feuillage qui scintille, encre qui ondule, brume qui glisse */
+.pa-feuilles use{animation:pa-feuille 3.8s ease-in-out infinite}
+.pa-feuilles use:nth-child(2n){animation-delay:-1.27s}.pa-feuilles use:nth-child(3n){animation-delay:-2.53s}
+@keyframes pa-feuille{0%,100%{opacity:1}50%{opacity:.55}}
+.pa-encre{animation:pa-encre 3.8s ease-in-out infinite}
+@keyframes pa-encre{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.pa-nappe{transform-box:fill-box;transform-origin:center;animation:pa-nappe 3.8s ease-in-out infinite}
+@keyframes pa-nappe{0%,100%{transform:translateX(-2px);opacity:.45}50%{transform:translateX(3px);opacity:.75}}
+.pa-eclat{animation:pa-eclat 3.8s ease-in-out infinite}
+@keyframes pa-eclat{0%,70%,100%{opacity:0}82%{opacity:.9}}
+
+/* animations réduites : pose figée, oiseaux posés en plein vol, étincelles visibles */
+@media (prefers-reduced-motion:reduce){
+  .plume-anim *{animation:none!important}
+  .pa-etin{opacity:.85}
+}
+body[data-mouvement=reduit] .plume-anim *{animation:none!important}
+body[data-mouvement=reduit] .pa-etin{opacity:.85}
+
+/* ---------- repères chiffrés ---------- */
+.at-reperes{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.at-reperes li{padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65)}
+.at-reperes strong{display:block;font:500 clamp(26px,2.6vw,32px)/1 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.at-reperes strong small{font-size:.6em}
+.at-reperes span{display:block;margin-top:4px;font:13px/1.35 system-ui,sans-serif;color:var(--doux)}
+
+/* ---------- publics et partenaires ---------- */
+.at-publics,.at-cadre{margin:26px 0 0;border-radius:28px;padding:20px 24px}
+.at-publics h2,.at-cadre h2{margin:0 0 12px;font:italic 400 clamp(26px,2.6vw,32px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.at-pastilles{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.at-pastilles li{padding:7px 14px;border-radius:999px;font:14px/1.3 system-ui,sans-serif;color:var(--txt);
+  background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7)}
+.at-pastilles a{color:inherit;text-decoration:none}
+.at-pastilles a::after{content:" ↗";opacity:.6;font-size:.9em}
+.at-partenaires li:has(a){transition:background .25s,transform .25s}
+.at-partenaires li:has(a):hover{background:rgba(255,255,255,.42);transform:translateY(-1px)}
+
+/* ---------- cartes ---------- */
+.at-grille .carte{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.at-grille .carte:hover{transform:translateY(-3px)}
+.at-num{position:absolute;top:14px;right:18px;font:italic 500 46px/1 "Cormorant Garamond",Georgia,serif;color:var(--or);opacity:.55;pointer-events:none}
+body[data-mouvement=reduit] .at-grille .carte:hover{transform:none}
+
+/* ---------- mobile ---------- */
+@media (max-width:640px){
+  .plume-anim{height:96px;top:14px;right:8px}
+  .at-tete h1{padding-right:70px}
+  .at-tete .fil{padding-right:66px}
+  .at-tete .chapo{padding-right:0}
+  .at-reperes{grid-template-columns:1fr 1fr}
+}
