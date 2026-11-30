@@ -11,6 +11,17 @@
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/pages.css">
 <script src="../assets/js/site.js" defer></script>
+<style>
+.pg-formations{margin-top:18px}
+.pg-formations>summary{list-style:none;display:inline-flex}
+.pg-formations>summary::-webkit-details-marker{display:none}
+.pg-formations>summary .lbl::after{content:" +";opacity:.7}
+.pg-formations[open]>summary .lbl::after{content:" −"}
+.pg-formations .pg-grille{margin-top:16px}
+.pg-formations[open] .pg-grille{animation:pgfo .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgfo{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pg-formations[open] .pg-grille{animation:none}}
+</style>
 </head>
 <body data-decor="lumineuse" data-reflet="verre" data-mouvement="actif">
 <script>try{var r=JSON.parse(localStorage.getItem('reglages-site')||'{}');for(var k in r)document.body.dataset[k]=r[k]}catch(e){}</script>
@@ -46,6 +57,39 @@
         <p data-en="Montpellier, Paris, Wolverhampton, Manchester, Vernon in Normandy, then a small village in the Minervois, in Occitanie, where she co-founded Éditions L’AMagie.">Montpellier, Paris, Wolverhampton, Manchester, Vernon en Normandie, puis un petit village du Minervois, en Occitanie, où elle a cofondé les Éditions L’AMagie.</p>
       </article>
     </div>
+    <details class="pg-formations">
+      <summary class="btn verre" data-s="ateliers" style="--t:var(--ambre)"><span class="lbl" data-en="Training followed by Anouk">Formations suivies par Anouk</span></summary>
+      <div class="pg-grille">
+        <article class="carte verre">
+          <p class="pg-sur" data-en="La WAB · 2026">La WAB · 2026</p><h3 data-en="Copywriting">Copywriting</h3>
+          <p data-en="Certification in copywriting: professional, technical, business and scientific writing.">Certification en copywriting : écriture professionnelle, technique, commerciale et scientifique.</p><div class="pg-liens"><a href="../journalisme/" data-en="Journalism">Journalisme</a></div>
+        </article>
+        <article class="carte verre">
+          <p class="pg-sur" data-en="AnimalSup · 2025">AnimalSup · 2025</p><h3 data-en="ACACED “dogs” certificate">Certificat ACACED « chiens »</h3>
+          <p data-en="Canine behaviour: ACACED “dogs” certificate obtained.">Comportement canin : certificat ACACED «&nbsp;chiens&nbsp;» obtenu.</p><div class="pg-liens"><a href="../mediation-animale/" data-en="Animal-assisted intervention">La médiation animale</a></div>
+        </article>
+        <article class="carte verre">
+          <p class="pg-sur" data-en="Les Entrepreneurs animaliers · 2025">Les Entrepreneurs animaliers · 2025</p><h3 data-en="Animal-assisted intervention">Médiation animale</h3>
+          <p data-en="Facilitating the relationship between animals and vulnerable people, educational psychology, ethology. Certification obtained.">Facilitation de la relation entre l’animal et les publics vulnérables, psychologie de l’éducation, éthologie. Certification validée.</p><div class="pg-liens"><a href="../mediation-animale/" data-en="Animal-assisted intervention">La médiation animale</a></div>
+        </article>
+        <article class="carte verre">
+          <p class="pg-sur" data-en="Aleph, Paris · 1997–1998">Aleph, Paris · 1997–1998</p><h3 data-en="Leading creative writing workshops">Animation d’ateliers d’écriture</h3>
+          <p data-en="Training as a creative writing workshop leader.">Formation d’animatrice d’ateliers d’écriture.</p><div class="pg-liens"><a href="../ateliers/" data-en="Workshops &amp; training">Ateliers &amp; formations</a></div>
+        </article>
+        <article class="carte verre">
+          <p class="pg-sur" data-en="Inalco · 1993–1994">Inalco · 1993–1994</p><h3 data-en="Postgraduate degree (DESS)">D.E.S.S.</h3>
+          <p data-en="Postgraduate studies in lexicology and terminology — lexicography, terminology and multilingual engineering — at the Institut national des langues et civilisations orientales.">Lexicologie et terminologie — lexicographie, terminologie et ingénierie multilingue — à l’Institut national des langues et civilisations orientales.</p>
+        </article>
+        <article class="carte verre">
+          <p class="pg-sur" data-en="Université Paris 8 · 1988–1989">Université Paris 8 · 1988–1989</p><h3 data-en="Translation degree (DESU)">D.E.S.U. de traduction</h3>
+          <p data-en="English–French translation degree.">Diplôme de traduction anglais-français.</p><div class="pg-liens"><a href="../traductions/" data-en="Translations">Traductions</a></div>
+        </article>
+        <article class="carte verre">
+          <p class="pg-sur" data-en="Paris IV – Sorbonne · 1987–1988">Paris IV – Sorbonne · 1987–1988</p><h3 data-en="Master’s degree in English">Maîtrise d’anglais</h3>
+          <p data-en="Master’s degree in English literature.">Anglais, littérature anglophone.</p>
+        </article>
+      </div>
+    </details>
   </section>
 
   <section class="pg-section">
@@ -70,7 +114,7 @@
     <h2 data-en="Commitments">Engagements</h2>
     <div class="pg-grille">
       <article class="carte verre">
-        <p class="pg-sur" data-en="Since 2014">Depuis 2014</p><h3 data-en="CEVE, in Normandy">Le CEVE, en Normandie</h3>
+        <p class="pg-sur" data-en="2013 – 2018">2013 – 2018</p><h3 data-en="CEVE, in Normandy">Le CEVE, en Normandie</h3>
         <p data-en="Anouk co-founded a residents’ group that became the CEVE association, to curb the polluting practices of a landfill site too close to their villages. As general secretary and spokesperson, she saw its goals “largely achieved” before moving away.">Anouk a cofondé un collectif de riverains devenu l’association CEVE, pour limiter les pratiques polluantes d’un site d’enfouissement de déchets trop proche de leurs communes. Secrétaire générale et porte-parole, elle a vu les objectifs « atteints en grande partie », avant de quitter la région.</p><div class="pg-liens"><a href="https://associationceve.org" target="_blank" rel="noopener" data-en="The CEVE association">L’association CEVE</a><a href="https://france3-regions.francetvinfo.fr/normandie/2014/07/30/traitement-des-ordures-menageres-le-setom-de-l-eure-en-grande-difficulte-525073.html" target="_blank" rel="noopener" data-en="France 3 Normandy report (2014)">Reportage France 3 Normandie (2014)</a></div>
       </article>
       <article class="carte verre">
