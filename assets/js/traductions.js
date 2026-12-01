@@ -5,7 +5,7 @@
 (() => {
 const S = window.TRADUCTIONS || [], zone = document.getElementById('series'), res = document.getElementById('resultat'), champ = document.getElementById('recherche');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const plat = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const plat = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const T = {
   fr: {titres: n => n > 1 ? `${n} titres` : '1 titre', apres: 'd’après', trouve: (n, t) => `${n} titre${n > 1 ? 's' : ''} sur ${t}`, aucun: 'Aucun titre ne correspond.', ph: 'Rechercher un titre, une série, un auteur…'},
   en: {titres: n => n > 1 ? `${n} titles` : '1 title', apres: 'after', trouve: (n, t) => `${n} of ${t} titles`, aucun: 'No matching title.', ph: 'Search a title, a series, an author…'}

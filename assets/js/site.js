@@ -12,6 +12,13 @@
 'use strict';
 /* dossier racine du site, déduit de l'emplacement de ce fichier (assets/js/site.js) :
    les liens fonctionnent donc aussi bien depuis l'accueil que depuis une page en sous-dossier */
+/* diagnostic provisoire : sur l'adresse d'essai (.pages.dev), toute erreur de script s'affiche en bas de page */
+if (/\.pages\.dev$/.test(location.hostname)) window.addEventListener('error', e => {
+  const b = document.createElement('div');
+  b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;padding:10px 14px;border-radius:12px;background:#fff3f3;color:#7a1020;font:13px/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25)';
+  b.textContent = 'Erreur : ' + e.message + ' — ' + String(e.filename || '').split('/').slice(-2).join('/') + ' ligne ' + e.lineno + ':' + e.colno + ' — ' + navigator.userAgent;
+  (document.body || document.documentElement).appendChild(b);
+});
 const RACINE = new URL('../../', document.currentScript.src).href;
 
 /* ---------- MENU : [adresse depuis la racine, français, anglais] ---------- */

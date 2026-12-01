@@ -17,7 +17,7 @@ const T = {
       tous:'All books', prec:'Previous book', suiv:'Next book', proches:'In the same collection', introuvable:'This book could not be found.', retour:'Back to the catalogue', accueil:'Home', catalogue:'Books', ecrit:'Written by'}
 };
 const t = k => T[Site.lang][k];
-const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const sansAccent = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const couverture = (b, cls = '') => `<img src="${R}couvertures/${esc(b.id)}.webp" alt="" loading="lazy" decoding="async" width="400" height="568"${cls}>`;
 const carte = b => `<li><a class="carte-livre" href="${esc(Site.ficheLivre(b.id))}" style="--t:${COUL[b.univers]}">
   <span class="cl-couv">${couverture(b)}</span><span class="cl-socle" aria-hidden="true"></span>

@@ -5,3 +5,9 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# les scripts et feuilles de style sont en UTF-8 (accents)
+/*.js
+  Content-Type: application/javascript; charset=utf-8
+/*.css
+  Content-Type: text/css; charset=utf-8
