@@ -2,7 +2,7 @@
    Anouk Journo — catalogue « Les livres » et fiche d'un livre
    Les données viennent de donnees/livres.js : rien à modifier ici pour ajouter un livre.
    ===================================================================== */
-{
+(() => {   /* fonction englobante : les anciens Safari (iPadOS 16) gèrent mal les fonctions déclarées dans un simple bloc */
 'use strict';
 const LIVRES = window.LIVRES || [];
 const R = Site.racine;
@@ -141,4 +141,4 @@ if (fiche) {
   Site.surLangue(rendre);
   rendre();
 }
-}
+})();

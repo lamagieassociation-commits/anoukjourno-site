@@ -3,7 +3,7 @@
    les livres (liste L), le tourniquet 3D, la fiche d'un livre, la vidéo de la loupe.
    Les livres seront déplacés dans donnees/livres.json avec la page catalogue.
    ===================================================================== */
-{
+(() => {   /* fonction englobante : les anciens Safari (iPadOS 16) gèrent mal les fonctions déclarées dans un simple bloc */
 const C = {j:'#2E8A96', a:'#C98A98', p:'#D9C26A'};
 const T = {
  fr:{u:{j:'Jeunesse',a:'Adultes',p:'Poésie'}, date:'Date à préciser', aucun:'Aucun livre dans cet univers.', sig:'Signature', par:'Parution', ed:'Éditeur', col:'Collection', univ:'Univers', apre:'à préciser', am:'Découvrir aux Éditions L’AMagie', nouv:'Voir la nouvelle édition', edit:'Voir chez l’éditeur', lien:'Lien à compléter.', fiche:'Voir la fiche complète', fermer:'Fermer la fiche', prec:'Livre précédent', suiv:'Livre suivant', cf:'Livres d’Anouk Journo. Flèches gauche et droite pour parcourir, Entrée pour ouvrir la fiche.', lentille:'Entrer dans la bibliothèque'},
@@ -140,4 +140,4 @@ Site.surLangue(() => {
   legende();
 });
 construire();
-}
+})();
