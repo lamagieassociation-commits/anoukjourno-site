@@ -1,0 +1,35 @@
+/* =========================================================
+   Page Médiation animale — médaillon de Pogo
+   à droite du bandeau, texte gravé en cercle autour de la photo
+   ========================================================= */
+.pogo-tete{position:relative}
+.pogo-tete .fil,.pogo-tete h1,.pogo-tete .chapo,.pogo-tete .pg-citation{padding-right:clamp(190px,24vw,300px)}
+
+.pogo{position:absolute;top:50%;right:clamp(24px,4vw,60px);transform:translateY(-50%);
+  width:clamp(180px,20vw,250px);aspect-ratio:1;margin:0;z-index:1}
+
+/* la photo, ronde, dans un anneau de verre irisé */
+.pogo-cadre{position:absolute;inset:17%;border-radius:50%;padding:4px;isolation:isolate;
+  box-shadow:0 12px 30px rgba(30,80,70,.30),0 0 40px rgba(169,199,164,.6)}
+.pogo-cadre::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;
+  background:conic-gradient(from 200deg,#A9C7A4,#F3D58A,#F2A7A0,#C9B6E4,#8FC3D0,#A9C7A4);
+  animation:pogo-tour 14s linear infinite}
+.pogo-cadre img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;
+  border:3px solid rgba(255,255,255,.9)}
+
+/* le texte en cercle */
+.pogo-texte{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  animation:pogo-tour 60s linear infinite reverse}
+.pogo-texte text{font:italic 500 15px "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;fill:var(--ivoire,#0f3b40)}
+
+@keyframes pogo-tour{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pogo-cadre::before,.pogo-texte{animation:none}}
+body[data-mouvement=reduit] .pogo-cadre::before,body[data-mouvement=reduit] .pogo-texte{animation:none}
+
+/* tablette et téléphone : le médaillon passe sous le texte, centré */
+@media (max-width:820px){
+  .pogo-tete{display:flex;flex-direction:column}
+  .pogo-tete>*{order:1}
+  .pogo-tete .fil,.pogo-tete h1,.pogo-tete .chapo,.pogo-tete .pg-citation{padding-right:0}
+  .pogo{position:relative;top:auto;right:auto;transform:none;width:210px;margin:6px auto 18px;order:9}
+}

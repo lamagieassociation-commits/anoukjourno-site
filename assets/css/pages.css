@@ -55,26 +55,3 @@ body.romance .pg-section>h2,body.romance .rm-livre h3{color:#6B2E45}
 body.romance .pg-sur{color:#A0526F!important}
 
 .rm-encours{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:18px 0 0;padding:14px 22px;border-radius:22px;font:italic 400 clamp(19px,1.8vw,22px)/1.35 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
-
-/* ---------- médiation animale : médaillon de Pogo, en haut à droite du bandeau ---------- */
-.pogo-tete{position:relative}
-.pogo-tete h1,.pogo-tete .fil,.pogo-tete .chapo{padding-right:clamp(130px,17vw,230px)}
-.pogo{position:absolute;top:clamp(18px,2.6vw,32px);right:clamp(16px,3vw,40px);margin:0;width:clamp(116px,14vw,184px);text-align:center;z-index:1}
-.pogo-cadre{position:relative;display:block;aspect-ratio:1;border-radius:50%;padding:5px;isolation:isolate;
-  box-shadow:0 10px 28px rgba(40,90,70,.28),0 0 34px rgba(169,199,164,.55)}
-.pogo-cadre::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;
-  background:conic-gradient(from 210deg,#A9C7A4,#F3D58A,#F2A7A0,#C9B6E4,#8FC3D0,#A9C7A4);
-  box-shadow:0 0 0 1px rgba(255,255,255,.75) inset;animation:pogo-halo 12s linear infinite}
-.pogo-cadre img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;
-  border:3px solid rgba(255,255,255,.88)}
-.pogo figcaption{margin-top:8px;white-space:nowrap;font:italic 500 clamp(14px,1.3vw,16px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ivoire);text-shadow:0 1px 6px rgba(255,255,255,.5)}
-@keyframes pogo-halo{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pogo-cadre::before{animation:none}}
-body[data-mouvement=reduit] .pogo-cadre::before{animation:none}
-@media (max-width:640px){
-  .pogo{width:96px;top:14px;right:12px}
-  .pogo figcaption{display:none}
-  .pogo-tete h1{padding-right:104px}
-  .pogo-tete .fil{padding-right:100px}
-  .pogo-tete .chapo{padding-right:0}
-}
