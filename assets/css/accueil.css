@@ -94,3 +94,26 @@ body[data-reflet=aucun] .reflet,body[data-reflet=aucun] .vitrage{display:none}
 .citation h2{font-size:clamp(30px,3.4vw,46px);line-height:1.12;max-width:22em}
 .citation figcaption{margin-top:10px;font:500 12.5px/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--doux)}
 .citation figcaption::before{content:"— "}
+
+/* ---------- Le Coin d'Art (galerie d'Olonzac), sous L'AMagie ---------- */
+.coin-art{margin-top:-28px;align-items:center;flex-wrap:nowrap;gap:28px 40px}
+.coin-texte{flex:1 1 auto;max-width:52em}
+.coin-sur{margin:0 0 6px!important;font:600 12px/1.3 system-ui,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:var(--doux)}
+.coin-art h2{margin:0 0 10px;font:italic 500 clamp(28px,3vw,36px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.coin-texte p{margin:0 0 10px;color:var(--doux)}
+.coin-texte .coin-appel{margin:14px 0 12px;font:italic 500 clamp(18px,1.7vw,21px)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--ivoire)}
+.coin-texte .coin-infos{display:flex;flex-direction:column;gap:2px;font:14px/1.45 system-ui,sans-serif}
+.coin-boutons{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.coin-medaillon{position:relative;flex:0 0 clamp(170px,19vw,230px);aspect-ratio:1;border-radius:50%;padding:5px;isolation:isolate;
+  box-shadow:0 12px 30px rgba(60,40,20,.25),0 0 38px rgba(217,180,120,.45);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.coin-medaillon::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;
+  background:conic-gradient(from 160deg,#D9B478,#F2A7A0,#E9DCC6,#C9824F,#D9B478);animation:coin-tour 16s linear infinite}
+.coin-medaillon img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.9)}
+.coin-medaillon:hover{transform:scale(1.03)}
+@keyframes coin-tour{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.coin-medaillon::before{animation:none}.coin-medaillon:hover{transform:none}}
+body[data-mouvement=reduit] .coin-medaillon::before{animation:none}
+@media (max-width:760px){
+  .coin-art{flex-direction:column-reverse;align-items:center}
+  .coin-medaillon{flex-basis:auto;width:170px}
+}
