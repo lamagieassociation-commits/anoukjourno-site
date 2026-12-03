@@ -123,6 +123,8 @@ function langue(l){
   if (!textes) textes = [...document.querySelectorAll('[data-en]')].map(el => ({el, fr: el.innerHTML, en: el.dataset.en}));
   document.documentElement.lang = lang;
   for (const x of textes) { if (lang === 'en') x.el.textContent = x.en; else x.el.innerHTML = x.fr; }
+  /* liens qui changent selon la langue (ex. dossier de presse) : data-en-href */
+  document.querySelectorAll('[data-en-href]').forEach(el => { if (!el.dataset.frHref) el.dataset.frHref = el.getAttribute('href'); el.setAttribute('href', lang === 'en' ? el.dataset.enHref : el.dataset.frHref); });
   document.querySelectorAll('.langue button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
   if (mb) mb.setAttribute('aria-label', lang === 'en' ? 'Open menu' : 'Ouvrir le menu');
   abonnes.forEach(f => f(lang));
